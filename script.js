@@ -1,366 +1,202 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // بيانات الصور لكل طبق وحجم - صورة واحدة فقط
-    const dishSizeImages = {
-        // الاطباق ارئيسية 
-        1: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        2: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        3: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        // pizza
-        4: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        5: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        6: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        7: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        8: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        9: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        10: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        11: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        12: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        13: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        14: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        15: {
-            mini: "images/",
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        // الاضافات
-        16: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        17: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        18: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        19: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        20: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        // tacos
-        31: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        32: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        33: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        34: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        35: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        36: {
-            normal: "images/",
-            semi: "images/",
-            mega: "images/"
-        },
-        // plates
-        37: {
-            normal: "images/",
-            semi: "images/",
-        },
-        38: {
-            normal: "images/",
-            semi: "images/",
-        },
-        39: {
-            normal: "images/",
-            semi: "images/",
-        },
-        40: {
-            normal: "images/",
-            semi: "images/",
-        },
-        41: {
-            normal: "images/",
-            semi: "images/",
-        },
-        42: {
-            normal: "images/",
-            semi: "images/",
-        },
-
+document.addEventListener('DOMContentLoaded', () => {
+    const STORAGE_KEYS = {
+        lang: 'delbey_lang',
+        theme: 'delbey_theme'
     };
-    
-    // تتبع الحجم الحالي لكل طبق
-    const currentDishSizes = {};
-    
-    // متغيرات حالة
-    let currentLanguage = 'ar';
-    let currentTheme = 'light';
-    let currentActiveSection = 'main-dishes';
-    
-    // تهيئة التطبيق
+
+    let currentLanguage = localStorage.getItem(STORAGE_KEYS.lang) || 'ar';
+    let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
+    let currentActiveSection = 'all';
+
+    const searchInput = document.getElementById('menuSearch');
+    const clearSearchBtn = document.getElementById('clearSearch');
+    const noResultsEl = document.getElementById('noResults');
+    const languageBtn = document.getElementById('languageBtn');
+    const themeBtn = document.getElementById('themeBtn');
+
     function init() {
         setupEventListeners();
         updateLanguage(currentLanguage);
         updateTheme(currentTheme);
-        initializeCurrentSizes();
+        showSection(currentActiveSection);
     }
-    
-    // تهيئة الأحجام الحالية
-    function initializeCurrentSizes() {
-        document.querySelectorAll('.dish-card').forEach(card => {
-            const dishId = card.getAttribute('data-dish-id');
-            const activeSizeBtn = card.querySelector('.size-btn.active');
-            if (activeSizeBtn) {
-                const size = activeSizeBtn.getAttribute('data-size');
-                currentDishSizes[dishId] = size;
-            }
-        });
-    }
-    
-    // إعداد مستمعي الأحداث
+
     function setupEventListeners() {
-        // أزرار اللغة والوضع فقط
-        document.getElementById('languageBtn').addEventListener('click', toggleLanguage);
-        document.getElementById('themeBtn').addEventListener('click', toggleTheme);
-        
-        // إزالة زر تغيير الصور من DOM
-        const imageChangeBtn = document.getElementById('imageChangeBtn');
-        if (imageChangeBtn) {
-            imageChangeBtn.remove();
-        }
-        
-        // أزرار التنقل بين الأقسام
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const sectionId = this.getAttribute('data-section');
+        languageBtn.addEventListener('click', toggleLanguage);
+        themeBtn.addEventListener('click', toggleTheme);
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const sectionId = btn.getAttribute('data-section');
+                if (searchInput && searchInput.value.trim() !== '') {
+                    searchInput.value = '';
+                    clearSearchBtn.classList.remove('visible');
+                }
                 showSection(sectionId);
             });
         });
-        
-        // أزرار تغيير الحجم
-        document.querySelectorAll('.size-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const card = this.closest('.dish-card');
-                const dishId = card.getAttribute('data-dish-id');
-                const size = this.getAttribute('data-size');
-                const newPrice = this.getAttribute('data-price');
-                
-                // تحديث الحجم الحالي للطبق
-                currentDishSizes[dishId] = size;
-                
-                // إزالة النشاط من جميع الأزرار
-                const sizeBtns = card.querySelectorAll('.size-btn');
-                sizeBtns.forEach(b => b.classList.remove('active'));
-                
-                // إضافة النشاط للزر المحدد
-                this.classList.add('active');
-                
-                // تحديث السعر
+
+        document.querySelectorAll('.size-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.dish-card');
+                const newPrice = btn.getAttribute('data-price');
+
+                card.querySelectorAll('.size-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+
                 updatePrice(card, newPrice);
-                
-                // تحديث الصورة بناءً على الحجم الجديد
-                updateDishImageBySize(dishId, size);
             });
         });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', handleSearch);
+        }
+
+        if (clearSearchBtn) {
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                clearSearchBtn.classList.remove('visible');
+                noResultsEl.style.display = 'none';
+                document.querySelectorAll('.dish-card').forEach((card) => {
+                    card.style.display = '';
+                });
+                showSection(currentActiveSection);
+                searchInput.focus();
+            });
+        }
     }
-    
-    // تبديل اللغة
+
+    function handleSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('visible', query.length > 0);
+
+        if (!query) {
+            noResultsEl.style.display = 'none';
+            document.querySelectorAll('.dish-card').forEach((card) => {
+                card.style.display = '';
+            });
+            showSection(currentActiveSection);
+            return;
+        }
+
+        let totalMatches = 0;
+
+        document.querySelectorAll('.menu-section').forEach((section) => {
+            let sectionMatches = 0;
+            section.querySelectorAll('.dish-card').forEach((card) => {
+                const nameEl = card.querySelector('.dish-name');
+                const arName = (nameEl?.getAttribute('data-ar') || '').toLowerCase();
+                const frName = (nameEl?.getAttribute('data-fr') || '').toLowerCase();
+                const visibleName = (nameEl?.textContent || '').toLowerCase();
+
+                const isMatch =
+                    arName.includes(query) ||
+                    frName.includes(query) ||
+                    visibleName.includes(query);
+
+                card.style.display = isMatch ? '' : 'none';
+                if (isMatch) {
+                    sectionMatches++;
+                    totalMatches++;
+                }
+            });
+
+            section.style.display = sectionMatches > 0 ? 'block' : 'none';
+        });
+
+        noResultsEl.style.display = totalMatches === 0 ? 'block' : 'none';
+    }
+
     function toggleLanguage() {
         currentLanguage = currentLanguage === 'ar' ? 'fr' : 'ar';
+        localStorage.setItem(STORAGE_KEYS.lang, currentLanguage);
         updateLanguage(currentLanguage);
     }
-    
-    // تحديث اللغة في الصفحة
+
     function updateLanguage(lang) {
-        // تحديث اتجاه النص
         document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
         document.documentElement.lang = lang;
-        
-        // تحديث النصوص التي لها خاصية data-ar أو data-fr
-        document.querySelectorAll('[data-ar], [data-fr]').forEach(element => {
+
+        document.querySelectorAll('[data-ar], [data-fr]').forEach((element) => {
             const text = element.getAttribute(`data-${lang}`);
-            if (text && element.textContent !== text) {
+            if (text !== null && element.textContent !== text) {
                 element.textContent = text;
             }
         });
-        
-        // تحديث زر اللغة
-        const languageBtn = document.getElementById('languageBtn');
-        languageBtn.title = lang === 'ar' ? 'Changer la langue' : 'تغيير اللغة';
+
+        if (searchInput) {
+            const placeholder = searchInput.getAttribute(`data-placeholder-${lang}`);
+            if (placeholder) {
+                searchInput.placeholder = placeholder;
+            }
+        }
+
+        const langBadge = languageBtn.querySelector('.lang-label');
+        if (langBadge) {
+            langBadge.textContent = lang === 'ar' ? 'FR' : 'ع';
+        }
+        languageBtn.title = lang === 'ar' ? 'Changer en Français' : 'التبديل إلى العربية';
+        updateThemeTitle();
     }
-    
-    // تبديل الوضع (فاتح/داكن)
+
     function toggleTheme() {
         currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
         updateTheme(currentTheme);
     }
-    
-    // تحديث الوضع في الصفحة
+
     function updateTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
-        
-        // تحديث أيقونة الوضع
-        const themeBtn = document.getElementById('themeBtn');
         const icon = themeBtn.querySelector('i');
-        icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-        themeBtn.title = theme === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح';
+        if (icon) {
+            icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        updateThemeTitle();
     }
-    
-    // تحديث صورة الطبق بناءً على الحجم المختار
-    function updateDishImageBySize(dishId, size) {
-        const sizeImage = dishSizeImages[dishId] && dishSizeImages[dishId][size];
-        if (!sizeImage) return;
-        
-        // تحديث الصورة
-        const card = document.querySelector(`.dish-card[data-dish-id="${dishId}"]`);
-        if (card) {
-            const img = card.querySelector('.dish-img');
-            if (img) {
-                // تأثير التلاشي
-                img.style.opacity = '0.5';
-                setTimeout(() => {
-                    img.src = sizeImage;
-                    // img.alt = `طبق ${dishId} حجم ${size}`;
-                    img.style.opacity = '1';
-                }, 200);
-            }
+
+    function updateThemeTitle() {
+        if (currentLanguage === 'ar') {
+            themeBtn.title = currentTheme === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح';
+        } else {
+            themeBtn.title = currentTheme === 'light' ? 'Mode Sombre' : 'Mode Clair';
         }
     }
-    
-    // عرض قسم معين وإخفاء الآخرين
+
     function showSection(sectionId) {
-        // تحديث الأزرار النشطة
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.classList.remove('active');
-            if (btn.getAttribute('data-section') === sectionId) {
-                btn.classList.add('active');
+        currentActiveSection = sectionId;
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('data-section') === sectionId);
+        });
+
+        noResultsEl.style.display = 'none';
+
+        document.querySelectorAll('.menu-section').forEach((section) => {
+            section.querySelectorAll('.dish-card').forEach((card) => {
+                card.style.display = '';
+            });
+
+            if (sectionId === 'all' || section.id === sectionId) {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
             }
         });
-        
-        // إخفاء جميع الأقسام
-        document.querySelectorAll('.menu-section').forEach(section => {
-            section.style.display = 'none';
-        });
-        
-        // عرض القسم المحدد
-        const targetSection = document.getElementById(sectionId);
-        if (targetSection) {
-            targetSection.style.display = 'block';
-            currentActiveSection = sectionId;
-            
-            // تأثير ظهور القسم
-            targetSection.style.animation = 'none';
-            setTimeout(() => {
-                targetSection.style.animation = 'fadeIn 0.5s ease';
-            }, 10);
-        }
     }
-    
-    // تحديث السعر بناءً على الحجم المختار
+
     function updatePrice(card, newPrice) {
         const priceElement = card.querySelector('.price-value');
-        if (priceElement) {
-            // تأثير تغيير السعر
-            priceElement.style.transform = 'scale(1.2)';
-            priceElement.style.color = 'var(--secondary-color)';
-            
-            setTimeout(() => {
-                priceElement.textContent = newPrice;
-                priceElement.style.transform = 'scale(1)';
-                priceElement.style.color = 'var(--primary-color)';
-            }, 200);
-        }
+        if (!priceElement || !newPrice) return;
+
+        priceElement.style.transform = 'scale(1.18)';
+        priceElement.style.color = 'var(--secondary-color)';
+
+        setTimeout(() => {
+            priceElement.textContent = newPrice;
+            priceElement.style.transform = 'scale(1)';
+            priceElement.style.color = 'var(--primary-color)';
+        }, 160);
     }
-    
-    // تهيئة التطبيق عند تحميل الصفحة
+
     init();
 });

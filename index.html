@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مينيـو المطعم - قائمة طعامنا</title>
+    <title>Pizza Del Bey - قائمة الطعام</title>
+    <meta name="description" content="قائمة طعام مطعم Pizza Del Bey - بيتزا، طاكوس، سندويش، أطباق وإضافات بأجود المكونات.">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- أزرار التحكم -->
     <div class="controls">
-        <button id="languageBtn" class="control-btn" title="تغيير اللغة">
-            <i class="fas fa-language"></i>
+        <button id="languageBtn" class="control-btn" title="تغيير اللغة" aria-label="تغيير اللغة">
+            <span class="lang-label">FR</span>
         </button>
-        <button id="themeBtn" class="control-btn" title="تغيير الوضع">
+        <button id="themeBtn" class="control-btn" title="الوضع الداكن" aria-label="تغيير الوضع">
             <i class="fas fa-moon"></i>
         </button>
     </div>
@@ -22,42 +27,67 @@
     <header>
         <div class="header-bg"></div>
         <div class="header-content container">
-            <h1 data-ar="قائمة طعامنا" data-fr="Notre Menu">قائمة طعامنا</h1>
-            <p data-ar="نقدم لكم تشكيلة مميزة من الأطباق الشهية المعدة بأيدٍ خبراء وبأجود المكونات" 
-               data-fr="Nous vous proposons une sélection exceptionnelle de plats délicieux préparés par des experts avec des ingrédients de première qualité">
-                نقدم لكم تشكيلة مميزة من الأطباق الشهية المعدة بأيدٍ خبراء وبأجود المكونات
+            <img src="images/logo.svg" alt="Pizza Del Bey" class="header-logo">
+            <h1 data-ar="Pizza Del Bey" data-fr="Pizza Del Bey">Pizza Del Bey</h1>
+            <p data-ar="نقدم لكم تشكيلة مميزة من البيتزا، الطاكوس، السندويش والأطباق الشهية بأجود المكونات"
+               data-fr="Découvrez notre sélection de pizzas, tacos, sandwichs et plats préparés avec des ingrédients de qualité">
+                نقدم لكم تشكيلة مميزة من البيتزا، الطاكوس، السندويش والأطباق الشهية بأجود المكونات
             </p>
         </div>
     </header>
 
     <!-- تنقل الأقسام -->
-    <nav class="menu-nav">
+    <nav class="menu-nav" aria-label="أقسام القائمة">
         <div class="nav-container container">
-            <button class="nav-btn active" data-section="main-dishes" data-ar="الأطباق الرئيسية" data-fr="Plats Principaux">الأطباق الرئيسية</button>
+            <button class="nav-btn active" data-section="all" data-ar="الكل" data-fr="Tout">الكل</button>
+            <button class="nav-btn" data-section="main-dishes" data-ar="الأطباق الرئيسية" data-fr="Plats Principaux">الأطباق الرئيسية</button>
             <button class="nav-btn" data-section="pizza" data-ar="بيتزا" data-fr="Pizza">بيتزا</button>
-            <button class="nav-btn" data-section="supplements" data-ar="الاضافات" data-fr="supplements">الاضافات</button>
-            <button class="nav-btn" data-section="cheese" data-ar="جبن" data-fr="Cheese">جبن</button>
-            <button class="nav-btn" data-section="sandwich" data-ar="سندويش" data-fr="Sandwich">سندويش</button>
             <button class="nav-btn" data-section="tacos" data-ar="طاكوس" data-fr="Tacos">طاكوس</button>
-            <button class="nav-btn" data-section="plat" data-ar="الأطباق" data-fr="Plat">الأطباق</button>
+            <button class="nav-btn" data-section="sandwich" data-ar="سندويش" data-fr="Sandwichs">سندويش</button>
+            <button class="nav-btn" data-section="plat" data-ar="الأطباق" data-fr="Plats">الأطباق</button>
+            <button class="nav-btn" data-section="cheese" data-ar="غراتان جبن" data-fr="Gratin Cheese">غراتان جبن</button>
+            <button class="nav-btn" data-section="supplements" data-ar="الإضافات" data-fr="Suppléments">الإضافات</button>
         </div>
     </nav>
 
     <main class="container">
+        <!-- شريط البحث -->
+        <div class="search-bar-wrapper">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input
+                    type="text"
+                    id="menuSearch"
+                    placeholder="ابحث عن طبق..."
+                    data-placeholder-ar="ابحث عن طبق..."
+                    data-placeholder-fr="Rechercher un plat..."
+                    autocomplete="off"
+                >
+                <button id="clearSearch" class="clear-search-btn" type="button" aria-label="مسح البحث">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="noResults" class="no-results">
+            <i class="fas fa-utensils"></i>
+            <p data-ar="لم يتم العثور على أطباق مطابقة لبحثك." data-fr="Aucun plat ne correspond à votre recherche.">
+                لم يتم العثور على أطباق مطابقة لبحثك.
+            </p>
+        </div>
+
         <!-- قسم الأطباق الرئيسية -->
         <section id="main-dishes" class="menu-section">
             <div class="section-title">
                 <h2 data-ar="الأطباق الرئيسية" data-fr="Plats Principaux">الأطباق الرئيسية</h2>
             </div>
             <div class="dishes-grid">
-                <!-- طبق 1 -->
                 <div class="dish-card" data-dish-id="1" data-dish-type="main-dish">
                     <div class="dish-img-container">
-                        <img src="images/" alt="بيتزا سامبل" class="dish-img">
+                        <img src="images/pizza-margherita.jpg" alt="بيتزا سامبل" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
                         <h3 class="dish-name" data-ar="بيتزا سامبل" data-fr="Margherita">بيتزا سامبل</h3>
-                        <!-- خيارات الأحجام -->
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1000">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -72,22 +102,19 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">650</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
                         </div>
                     </div>
                 </div>
-                
-                <!-- طبق 2 -->
+
                 <div class="dish-card" data-dish-id="2" data-dish-type="main-dish">
                     <div class="dish-img-container">
-                        <img src="images/" alt="برجر لحم" class="dish-img">
+                        <img src="images/burger.jpg" alt="برجر لحم" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="برجر لحم" data-fr="Burger Viande">برجر لحم</h3>                        
-                        <!-- خيارات الأحجام -->
+                        <h3 class="dish-name" data-ar="برجر لحم" data-fr="Burger Viande">برجر لحم</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="950">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -102,22 +129,19 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">650</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
                         </div>
                     </div>
                 </div>
-                
-                <!-- طبق 3 -->
+
                 <div class="dish-card" data-dish-id="3" data-dish-type="main-dish">
                     <div class="dish-img-container">
-                        <img src="images/" alt="معكرونة بالباشاميل" class="dish-img">
+                        <img src="images/pasta.jpg" alt="معكرونة بالباشاميل" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="معكرونة بالباشاميل" data-fr="Pâtes à la Béchamel">معكرونة بالباشاميل</h3>                        
-                        <!-- خيارات الأحجام -->
+                        <h3 class="dish-name" data-ar="معكرونة بالباشاميل" data-fr="Pâtes à la Béchamel">معكرونة بالباشاميل</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="950">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -132,7 +156,6 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">650</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -143,18 +166,17 @@
         </section>
 
         <!-- قسم البيتزا -->
-        <section id="pizza" class="menu-section" style="display:none;">
+        <section id="pizza" class="menu-section">
             <div class="section-title">
                 <h2 data-ar="بيتزا" data-fr="Pizza">بيتزا</h2>
             </div>
             <div class="dishes-grid">
-                <!-- طبق 1 -->
                 <div class="dish-card" data-dish-id="4" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="بيتزا سامبل" class="dish-img">
+                        <img src="images/pizza-margherita.jpg" alt="بيتزا سامبل" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="سامبل" data-fr="Samble">سامبل</h3>
+                        <h3 class="dish-name" data-ar="سامبل" data-fr="Simple (Margherita)">سامبل</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1000">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -169,20 +191,19 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">300</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
                         </div>
                     </div>
                 </div>
-                <!-- طبق 2 -->
+
                 <div class="dish-card" data-dish-id="5" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/pizza-tuna/" alt="بيتزا توني" class="dish-img">
+                        <img src="images/pizza-tuna.jpg" alt="بيتزا تونة" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="تونى" data-fr="Thon">تونى</h3>                   
+                        <h3 class="dish-name" data-ar="تونة" data-fr="Thon">تونة</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1400">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -197,21 +218,19 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">450</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
                         </div>
                     </div>
                 </div>
-                
-                <!-- طبق 3 -->
+
                 <div class="dish-card" data-dish-id="6" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="بيتزا شومبينيو" class="dish-img">
+                        <img src="images/pizza-chicken.jpg" alt="بيتزا شومبينيو" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="شومبينيو" data-fr="Champignon">شومبينيو</h3>                       
+                        <h3 class="dish-name" data-ar="شومبينيو" data-fr="Champignons">شومبينيو</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1200">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -226,7 +245,6 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">450</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -234,13 +252,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 4 -->
                 <div class="dish-card" data-dish-id="7" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="بيتزا دجاج" class="dish-img">
+                        <img src="images/pizza-chicken.jpg" alt="بيتزا دجاج" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="دجاج" data-fr="Poulet">دجاج</h3>                       
+                        <h3 class="dish-name" data-ar="دجاج" data-fr="Poulet">دجاج</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1450">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -255,7 +272,6 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">450</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -263,13 +279,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 5 -->
                 <div class="dish-card" data-dish-id="8" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="لحم مرحي" class="dish-img">
+                        <img src="images/pizza-meat.jpg" alt="بيتزا لحم مرحي" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="viande hachee">لحم مرحي</h3>                       
+                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachée">لحم مرحي</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1450">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -284,7 +299,6 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">450</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -292,13 +306,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 6 -->
                 <div class="dish-card" data-dish-id="9" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="بيتزا مرقاز" class="dish-img">
+                        <img src="images/pizza-meat.jpg" alt="بيتزا مرقاز" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="مرقاز" data-fr="Merguez">مرقاز</h3>                       
+                        <h3 class="dish-name" data-ar="مرقاز" data-fr="Merguez">مرقاز</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1400">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -313,7 +326,6 @@
                                 <span class="size-name" data-ar="ميني" data-fr="Mini">ميني</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">450</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -321,13 +333,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 7 -->
                 <div class="dish-card" data-dish-id="10" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="بيتزا دجاج مدخن" class="dish-img">
+                        <img src="images/pizza-chicken.jpg" alt="بيتزا دجاج مدخن" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="دجاج مدخن" data-fr="Poulet fumee">دجاج مدخن</h3>                       
+                        <h3 class="dish-name" data-ar="دجاج مدخن" data-fr="Poulet fumé">دجاج مدخن</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1600">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -339,7 +350,6 @@
                                 <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">550</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -347,13 +357,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 8 -->
                 <div class="dish-card" data-dish-id="11" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="دال باي" class="dish-img">
+                        <img src="images/pizza-meat.jpg" alt="بيتزا دال باي" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="دال باي" data-fr="Pizza Del Bey">دال باي</h3>                       
+                        <h3 class="dish-name" data-ar="دال باي" data-fr="Pizza Del Bey">دال باي</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="2500">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -365,7 +374,6 @@
                                 <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">800</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -373,13 +381,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 9 -->
                 <div class="dish-card" data-dish-id="12" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="4 أجبان" class="dish-img">
+                        <img src="images/pizza-4cheese.jpg" alt="4 أجبان" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="4 أجبان" data-fr="4 Fromages">4 أجبان</h3>                       
+                        <h3 class="dish-name" data-ar="4 أجبان" data-fr="4 Fromages">4 أجبان</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1550">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -391,7 +398,6 @@
                                 <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
                             </button>
                         </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">500</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -399,13 +405,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 10 -->
                 <div class="dish-card" data-dish-id="13" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="2 فصول" class="dish-img">
+                        <img src="images/pizza-margherita.jpg" alt="2 فصول" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="2 فصول" data-fr="Deux saisons">2 فصول</h3>                       
+                        <h3 class="dish-name" data-ar="2 فصول" data-fr="Deux saisons">2 فصول</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1500">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -417,33 +422,6 @@
                                 <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
                             </button>
                         </div>
-                        
-                        <div class="dish-price">
-                            <span class="price-value">450</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 11 -->
-                <div class="dish-card" data-dish-id="14" data-dish-type="pizza">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="3 فصول" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="3 فصول" data-fr="Trois saisons">3 فصول</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="mega" data-price="1500">
-                                <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
-                            </button>
-                            <button class="size-btn" data-size="semi" data-price="100">
-                                <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="500">
-                                <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
-                            </button>
-                        </div>
-                        
                         <div class="dish-price">
                             <span class="price-value">500</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -451,25 +429,47 @@
                     </div>
                 </div>
 
-                <!-- طبق 12 -->
-                <div class="dish-card" data-dish-id="15" data-dish-type="pizza">
+                <div class="dish-card" data-dish-id="14" data-dish-type="pizza">
                     <div class="dish-img-container">
-                        <img src="images/" alt="4 فصول" class="dish-img">
+                        <img src="images/pizza-tuna.jpg" alt="3 فصول" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="4 فصول" data-fr="Quatre saisons">4 فصول</h3>                       
+                        <h3 class="dish-name" data-ar="3 فصول" data-fr="Trois saisons">3 فصول</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="1500">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
                             </button>
-                            <button class="size-btn" data-size="semi" data-price="100">
+                            <button class="size-btn" data-size="semi" data-price="1000">
                                 <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
                             </button>
                             <button class="size-btn active" data-size="normal" data-price="500">
                                 <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
                             </button>
                         </div>
-                        
+                        <div class="dish-price">
+                            <span class="price-value">500</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="15" data-dish-type="pizza">
+                    <div class="dish-img-container">
+                        <img src="images/pizza-4cheese.jpg" alt="4 فصول" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="4 فصول" data-fr="Quatre saisons">4 فصول</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="mega" data-price="1500">
+                                <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
+                            </button>
+                            <button class="size-btn" data-size="semi" data-price="1000">
+                                <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="500">
+                                <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
+                            </button>
+                        </div>
                         <div class="dish-price">
                             <span class="price-value">500</span>
                             <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
@@ -479,19 +479,442 @@
             </div>
         </section>
 
-        <!-- قسم الاضافات -->
-        <section id="supplements" class="menu-section" style="display:none;">
+        <!-- قسم الطاكوس -->
+        <section id="tacos" class="menu-section">
             <div class="section-title">
-                <h2 data-ar="الاضافات" data-fr="supplements">الاضافات</h2>
+                <h2 data-ar="طاكوس" data-fr="Tacos">طاكوس</h2>
             </div>
             <div class="dishes-grid">
-                <!-- طبق 1 -->
-                <div class="dish-card" data-dish-id="16" data-dish-type="supplemet">
+                <div class="dish-card" data-dish-id="31" data-dish-type="tacos">
                     <div class="dish-img-container">
-                        <img src="images/" alt="شيدار" class="dish-img">
+                        <img src="images/tacos.jpg" alt="طاكوس دجاج" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="شيدار" data-fr="Chedar">شيدار</h3>                       
+                        <h3 class="dish-name" data-ar="دجاج" data-fr="Poulet">دجاج</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="mega" data-price="750">
+                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
+                            </button>
+                            <button class="size-btn" data-size="semi" data-price="550">
+                                <span class="size-name" data-ar="L" data-fr="L">L</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="400">
+                                <span class="size-name" data-ar="M" data-fr="M">M</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">400</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="32" data-dish-type="tacos">
+                    <div class="dish-img-container">
+                        <img src="images/tacos.jpg" alt="طاكوس بولي كريسبي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispy">بولي كريسبي</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="mega" data-price="850">
+                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
+                            </button>
+                            <button class="size-btn" data-size="semi" data-price="600">
+                                <span class="size-name" data-ar="L" data-fr="L">L</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="450">
+                                <span class="size-name" data-ar="M" data-fr="M">M</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">450</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="33" data-dish-type="tacos">
+                    <div class="dish-img-container">
+                        <img src="images/tacos.jpg" alt="طاكوس لحم مرحي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachée">لحم مرحي</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="mega" data-price="850">
+                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
+                            </button>
+                            <button class="size-btn" data-size="semi" data-price="600">
+                                <span class="size-name" data-ar="L" data-fr="L">L</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="450">
+                                <span class="size-name" data-ar="M" data-fr="M">M</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">450</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="34" data-dish-type="tacos">
+                    <div class="dish-img-container">
+                        <img src="images/tacos.jpg" alt="طاكوس ميكس" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="ميكس" data-fr="Mix">ميكس</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="mega" data-price="1000">
+                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
+                            </button>
+                            <button class="size-btn" data-size="semi" data-price="700">
+                                <span class="size-name" data-ar="L" data-fr="L">L</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="550">
+                                <span class="size-name" data-ar="M" data-fr="M">M</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">550</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="35" data-dish-type="tacos">
+                    <div class="dish-img-container">
+                        <img src="images/tacos.jpg" alt="طاكوس شاورما" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="شاورما" data-fr="Chawarma">شاورما</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="mega" data-price="750">
+                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
+                            </button>
+                            <button class="size-btn" data-size="semi" data-price="550">
+                                <span class="size-name" data-ar="L" data-fr="L">L</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="400">
+                                <span class="size-name" data-ar="M" data-fr="M">M</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">400</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="36" data-dish-type="tacos">
+                    <div class="dish-img-container">
+                        <img src="images/tacos.jpg" alt="طاكوس كبدة" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="كبدة" data-fr="Kebda">كبدة</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="mega" data-price="850">
+                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
+                            </button>
+                            <button class="size-btn" data-size="semi" data-price="600">
+                                <span class="size-name" data-ar="L" data-fr="L">L</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="450">
+                                <span class="size-name" data-ar="M" data-fr="M">M</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">450</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم السندويش -->
+        <section id="sandwich" class="menu-section">
+            <div class="section-title">
+                <h2 data-ar="سندويش" data-fr="Sandwichs">سندويش</h2>
+            </div>
+            <div class="dishes-grid">
+                <div class="dish-card" data-dish-id="25" data-dish-type="sandwich">
+                    <div class="dish-img-container">
+                        <img src="images/sandwich.jpg" alt="سندويش شاورما" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="شاورما" data-fr="Chawarma">شاورما</h3>
+                        <div class="dish-price">
+                            <span class="price-value">250</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="26" data-dish-type="sandwich">
+                    <div class="dish-img-container">
+                        <img src="images/sandwich.jpg" alt="سندويش بولي ماريني" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="بولي ماريني" data-fr="Poulet Mariné">بولي ماريني</h3>
+                        <div class="dish-price">
+                            <span class="price-value">250</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="27" data-dish-type="sandwich">
+                    <div class="dish-img-container">
+                        <img src="images/sandwich.jpg" alt="سندويش بولي كريسبي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispy">بولي كريسبي</h3>
+                        <div class="dish-price">
+                            <span class="price-value">350</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="28" data-dish-type="sandwich">
+                    <div class="dish-img-container">
+                        <img src="images/sandwich.jpg" alt="سندويش كبدة" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="كبدة" data-fr="Kebda">كبدة</h3>
+                        <div class="dish-price">
+                            <span class="price-value">300</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="29" data-dish-type="sandwich">
+                    <div class="dish-img-container">
+                        <img src="images/sandwich.jpg" alt="سندويش لحم مرحي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachée">لحم مرحي</h3>
+                        <div class="dish-price">
+                            <span class="price-value">300</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="30" data-dish-type="sandwich">
+                    <div class="dish-img-container">
+                        <img src="images/sandwich.jpg" alt="سندويش سبيسيال" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="سبيسيال" data-fr="Spéciale">سبيسيال</h3>
+                        <div class="dish-price">
+                            <span class="price-value">200</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأطباق -->
+        <section id="plat" class="menu-section">
+            <div class="section-title">
+                <h2 data-ar="الأطباق" data-fr="Plats">الأطباق</h2>
+            </div>
+            <div class="dishes-grid">
+                <div class="dish-card" data-dish-id="37" data-dish-type="plat">
+                    <div class="dish-img-container">
+                        <img src="images/plat.jpg" alt="طبق مرقاز" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="مرقاز" data-fr="Merguez">مرقاز</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="semi" data-price="500">
+                                <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="400">
+                                <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">400</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="38" data-dish-type="plat">
+                    <div class="dish-img-container">
+                        <img src="images/plat.jpg" alt="طبق بولي ماريني" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="بولي ماريني" data-fr="Poulet Mariné">بولي ماريني</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="semi" data-price="500">
+                                <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="400">
+                                <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">400</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="39" data-dish-type="plat">
+                    <div class="dish-img-container">
+                        <img src="images/plat.jpg" alt="طبق بولي كريسبي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispy">بولي كريسبي</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="semi" data-price="550">
+                                <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="450">
+                                <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">450</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="40" data-dish-type="plat">
+                    <div class="dish-img-container">
+                        <img src="images/plat.jpg" alt="طبق لحم مرحي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachée">لحم مرحي</h3>
+                        <div class="dish-price">
+                            <span class="price-value">500</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="41" data-dish-type="plat">
+                    <div class="dish-img-container">
+                        <img src="images/plat.jpg" alt="طبق شاورما" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="شاورما" data-fr="Chawarma">شاورما</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="semi" data-price="500">
+                                <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="400">
+                                <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">400</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="42" data-dish-type="plat">
+                    <div class="dish-img-container">
+                        <img src="images/plat.jpg" alt="طبق كبدة" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="كبدة" data-fr="Kebda">كبدة</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="semi" data-price="550">
+                                <span class="size-name" data-ar="سيمي" data-fr="Semi">سيمي</span>
+                            </button>
+                            <button class="size-btn active" data-size="normal" data-price="450">
+                                <span class="size-name" data-ar="عادي" data-fr="Normal">عادي</span>
+                            </button>
+                        </div>
+                        <div class="dish-price">
+                            <span class="price-value">450</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الجبن -->
+        <section id="cheese" class="menu-section">
+            <div class="section-title">
+                <h2 data-ar="غراتان جبن" data-fr="Gratin Cheese">غراتان جبن</h2>
+            </div>
+            <div class="dishes-grid">
+                <div class="dish-card" data-dish-id="21" data-dish-type="cheese">
+                    <div class="dish-img-container">
+                        <img src="images/cheese.jpg" alt="غراتان جبن دجاج" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="دجاج" data-fr="Poulet">دجاج</h3>
+                        <div class="dish-price">
+                            <span class="price-value">150</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="22" data-dish-type="cheese">
+                    <div class="dish-img-container">
+                        <img src="images/cheese.jpg" alt="غراتان جبن بولي كريسبي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispy">بولي كريسبي</h3>
+                        <div class="dish-price">
+                            <span class="price-value">250</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="23" data-dish-type="cheese">
+                    <div class="dish-img-container">
+                        <img src="images/cheese.jpg" alt="غراتان جبن لحم مرحي" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachée">لحم مرحي</h3>
+                        <div class="dish-price">
+                            <span class="price-value">200</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" data-dish-id="24" data-dish-type="cheese">
+                    <div class="dish-img-container">
+                        <img src="images/cheese.jpg" alt="غراتان جبن دوبل ميكس" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="دوبل ميكس" data-fr="Double Mix">دوبل ميكس</h3>
+                        <div class="dish-price">
+                            <span class="price-value">300</span>
+                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الإضافات -->
+        <section id="supplements" class="menu-section">
+            <div class="section-title">
+                <h2 data-ar="الإضافات" data-fr="Suppléments">الإضافات</h2>
+            </div>
+            <div class="dishes-grid">
+                <div class="dish-card" data-dish-id="16" data-dish-type="supplements">
+                    <div class="dish-img-container">
+                        <img src="images/supplements.jpg" alt="شيدار" class="dish-img" loading="lazy">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-name" data-ar="شيدار" data-fr="Cheddar">شيدار</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="400">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -509,14 +932,13 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- طبق 2 -->
+
                 <div class="dish-card" data-dish-id="17" data-dish-type="supplements">
                     <div class="dish-img-container">
-                        <img src="images/" alt="غرويير" class="dish-img">
+                        <img src="images/supplements.jpg" alt="غرويير" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="غرويير" data-fr="Gruyere">غرويير</h3>                       
+                        <h3 class="dish-name" data-ar="غرويير" data-fr="Gruyère">غرويير</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="400">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -534,14 +956,13 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- طبق 3 -->
+
                 <div class="dish-card" data-dish-id="18" data-dish-type="supplements">
                     <div class="dish-img-container">
-                        <img src="images/" alt="كممبر" class="dish-img">
+                        <img src="images/supplements.jpg" alt="كممبر" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="كممبر" data-fr="camembert">كممبر</h3>                       
+                        <h3 class="dish-name" data-ar="كممبر" data-fr="Camembert">كممبر</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="300">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -560,13 +981,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 4 -->
                 <div class="dish-card" data-dish-id="19" data-dish-type="supplements">
                     <div class="dish-img-container">
-                        <img src="images/" alt="صلصلة بيضاء" class="dish-img">
+                        <img src="images/supplements.jpg" alt="صلصة بيضاء" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="صلصلة بيضاء" data-fr="Sauce Blanche">صلصلة بيضاء</h3>                       
+                        <h3 class="dish-name" data-ar="صلصة بيضاء" data-fr="Sauce blanche">صلصة بيضاء</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="300">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -585,13 +1005,12 @@
                     </div>
                 </div>
 
-                <!-- طبق 5 -->
                 <div class="dish-card" data-dish-id="20" data-dish-type="supplements">
                     <div class="dish-img-container">
-                        <img src="images/" alt="مضافات" class="dish-img">
+                        <img src="images/supplements.jpg" alt="مضافات" class="dish-img" loading="lazy">
                     </div>
                     <div class="dish-info">
-                        <h3 class="dish-name" data-ar="مضافات" data-fr="Ingredients">مضافات</h3>                       
+                        <h3 class="dish-name" data-ar="مضافات" data-fr="Ingrédients">مضافات</h3>
                         <div class="size-options">
                             <button class="size-btn" data-size="mega" data-price="250">
                                 <span class="size-name" data-ar="ميغا" data-fr="Méga">ميغا</span>
@@ -611,462 +1030,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- قسم الاجبان -->
-        <section id="cheese" class="menu-section" style="display:none;">
-            <div class="section-title">
-                <h2 data-ar="جبن" data-fr="Cheese">جبن</h2>
-            </div>
-            <div class="dishes-grid">
-                <!-- طبق 1 -->
-                <div class="dish-card" data-dish-id="21" data-dish-type="cheese">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="دجاج" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="دجاج" data-fr="poulet">دجاج</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">150</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- طبق 2 -->
-                <div class="dish-card" data-dish-id="22" data-dish-type="cheese">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="بولي كريسبي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispye">بولي كريسبي</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">250</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- طبق 3 -->
-                <div class="dish-card" data-dish-id="23" data-dish-type="cheese">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="لحم مرحي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachee">لحم مرحي</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">200</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 4 -->
-                <div class="dish-card" data-dish-id="24" data-dish-type="cheese">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="دجاج" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="دوبل ميكس" data-fr="Double Mix">دوبل ميكس</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">300</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم السندويش  -->
-        <section id="sandwich" class="menu-section" style="display:none;">
-            <div class="section-title">
-                <h2 data-ar="سندويش" data-fr="Sandwich">سندويش</h2>
-            </div>
-            <div class="dishes-grid">
-                <!-- طبق 1 -->
-                <div class="dish-card" data-dish-id="25" data-dish-type="sandwich">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="شوارما" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="شوارما" data-fr="Chawarma">شوارما</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">250</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 2 -->
-                <div class="dish-card" data-dish-id="26" data-dish-type="sandwich">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="بولي ماريني" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="بولي ماريني" data-fr="Poulet Mariné">بولي ماريني</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">250</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 3 -->
-                <div class="dish-card" data-dish-id="27" data-dish-type="sandwich">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="بولي كريسبي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispye">بولي كريسبي</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">350</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- طبق 4 -->
-                <div class="dish-card" data-dish-id="28" data-dish-type="sandwich">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="كبدة" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="كبدة" data-fr="Kebda">كبدة</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">300</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- طبق 5 -->
-                <div class="dish-card" data-dish-id="29" data-dish-type="sandwich">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="لحم مرحي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachee">لحم مرحي</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">300</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 6 -->
-                <div class="dish-card" data-dish-id="30" data-dish-type="sandwich">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="سبيسيال" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="سبيسيال" data-fr="Speciale">سبيسيال</h3>                       
-                        <div class="dish-price">
-                            <span class="price-value">200</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم الطاكوس -->
-        <section id="tacos" class="menu-section" style="display:none;">
-            <div class="section-title">
-                <h2 data-ar="طاكوس" data-fr="tacos">طاكوس</h2>
-            </div>
-            <div class="dishes-grid">
-                <!-- طبق 1 -->
-                <div class="dish-card" data-dish-id="31" data-dish-type="tacos">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="دجاج" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="دجاج" data-fr="Poulet">دجاج</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="mega" data-price="750">
-                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
-                            </button>
-                            <button class="size-btn" data-size="semi" data-price="550">
-                                <span class="size-name" data-ar="L" data-fr="L">L</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="400">
-                                <span class="size-name" data-ar="M" data-fr="M">M</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">400</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- طبق 2 -->
-                <div class="dish-card" data-dish-id="32" data-dish-type="tacos">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="بولي كريسبي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispye">بولي كريسبي</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="mega" data-price="850">
-                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
-                            </button>
-                            <button class="size-btn" data-size="semi" data-price="600">
-                                <span class="size-name" data-ar="L" data-fr="L">L</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="450">
-                                <span class="size-name" data-ar="M" data-fr="M">M</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">450</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- طبق 3 -->
-                <div class="dish-card" data-dish-id="33" data-dish-type="tacos">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="لحم مرحي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachee">لحم مرحي</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="mega" data-price="850">
-                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
-                            </button>
-                            <button class="size-btn" data-size="semi" data-price="600">
-                                <span class="size-name" data-ar="L" data-fr="L">L</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="450">
-                                <span class="size-name" data-ar="M" data-fr="M">M</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">450</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 4 -->
-                <div class="dish-card" data-dish-id="34" data-dish-type="tacos">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="ميكس" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="ميكس" data-fr="Mix">ميكس</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="mega" data-price="1000">
-                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
-                            </button>
-                            <button class="size-btn" data-size="semi" data-price="700">
-                                <span class="size-name" data-ar="L" data-fr="L">L</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="550">
-                                <span class="size-name" data-ar="M" data-fr="M">M</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">550</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 5 -->
-                <div class="dish-card" data-dish-id="35" data-dish-type="tacos">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="شوارما" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="شوارما" data-fr="Chawarma">شوارما</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="mega" data-price="750">
-                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
-                            </button>
-                            <button class="size-btn" data-size="semi" data-price="550">
-                                <span class="size-name" data-ar="L" data-fr="L">L</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="400">
-                                <span class="size-name" data-ar="M" data-fr="M">M</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">400</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 6 -->
-                <div class="dish-card" data-dish-id="36" data-dish-type="tacos">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="كبدة" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="كبدة" data-fr="Kebda">كبدة</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="mega" data-price="850">
-                                <span class="size-name" data-ar="XL" data-fr="XL">XL</span>
-                            </button>
-                            <button class="size-btn" data-size="semi" data-price="600">
-                                <span class="size-name" data-ar="L" data-fr="L">L</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="450">
-                                <span class="size-name" data-ar="M" data-fr="M">M</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">450</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم الأطباق -->
-        <section id="plat" class="menu-section" style="display:none;">
-            <div class="section-title">
-                <h2 data-ar="طاكوس" data-fr="tacos">طاكوس</h2>
-            </div>
-            <div class="dishes-grid">
-                <!-- طبق 1 -->
-                <div class="dish-card" data-dish-id="37" data-dish-type="plat">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="مرقاز" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="مرقاز" data-fr="Merguez">مرقاز</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="semi" data-price="500">
-                                <span class="size-name" data-ar="سيمي" data-fr="semi">سيمي</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="400">
-                                <span class="size-name" data-ar="عادي" data-fr="normal">عادي</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">400</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 2 -->
-                <div class="dish-card" data-dish-id="38" data-dish-type="plat">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="بولي ماريني" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="بولي ماريني" data-fr="Poulet Mariné">بولي ماريني</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="semi" data-price="500">
-                                <span class="size-name" data-ar="سيمي" data-fr="semi">سيمي</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="400">
-                                <span class="size-name" data-ar="عادي" data-fr="normal">عادي</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">400</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 3 -->
-                <div class="dish-card" data-dish-id="39" data-dish-type="plat">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="بولي كريسبي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="بولي كريسبي" data-fr="Poulet Crispye">بولي كريسبي</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="semi" data-price="550">
-                                <span class="size-name" data-ar="سيمي" data-fr="semi">سيمي</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="450">
-                                <span class="size-name" data-ar="عادي" data-fr="normal">عادي</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">450</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 4 -->
-                <div class="dish-card" data-dish-id="40" data-dish-type="plat">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="لحم مرحي" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="لحم مرحي" data-fr="Viande hachee">لحم مرحي</h3>                       
-                        <!-- <div class="size-options">
-                            <button class="size-btn" data-size="semi" data-price="500">
-                                <span class="size-name" data-ar="سيمي" data-fr="semi">سيمي</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="400">
-                                <span class="size-name" data-ar="عادي" data-fr="normal">عادي</span>
-                            </button>
-                        </div> -->
-                        <div class="dish-price">
-                            <span class="price-value">500</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 5 -->
-                <div class="dish-card" data-dish-id="41" data-dish-type="plat">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="شوارما" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="شوارما" data-fr="Chawarma">شوارما</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="semi" data-price="500">
-                                <span class="size-name" data-ar="سيمي" data-fr="semi">سيمي</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="400">
-                                <span class="size-name" data-ar="عادي" data-fr="normal">عادي</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">400</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- طبق 6 -->
-                <div class="dish-card" data-dish-id="42" data-dish-type="plat">
-                    <div class="dish-img-container">
-                        <img src="images/" alt="كبدة" class="dish-img">
-                    </div>
-                    <div class="dish-info">
-                        <h3 class="dish-name" data-ar="كبدة" data-fr="Kebda">كبدة</h3>                       
-                        <div class="size-options">
-                            <button class="size-btn" data-size="semi" data-price="550">
-                                <span class="size-name" data-ar="سيمي" data-fr="semi">سيمي</span>
-                            </button>
-                            <button class="size-btn active" data-size="normal" data-price="450">
-                                <span class="size-name" data-ar="عادي" data-fr="normal">عادي</span>
-                            </button>
-                        </div>
-                        <div class="dish-price">
-                            <span class="price-value">450</span>
-                            <span class="price-currency" data-ar="د.ج" data-fr="DA">د.ج</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-        
     </main>
 
     <!-- قسم الاتصال -->
@@ -1079,45 +1042,36 @@
                     </div>
                     <div class="contact-details">
                         <h3 data-ar="اتصل بنا" data-fr="Appelez-nous">اتصل بنا</h3>
-                        <a href="tel:0784721045">0784721045</a><span data-ar=" او " data-fr=" ou "> او </span>
-                        <a href="tel:0654183446">0654183446</a>
+                        <a href="tel:0784721045" dir="ltr">0784721045</a>
+                        <span data-ar=" أو " data-fr=" ou "> أو </span>
+                        <a href="tel:0654183446" dir="ltr">0654183446</a>
                     </div>
                 </div>
-                
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fab fa-instagram"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3 data-ar="صفحتنا على إنستغرام" data-fr="Notre Page Instagram">صفحتنا على إنستغرام</h3>
-                        <a href="https://instagram.com/restaurant.example" target="_blank">instagram.com/restaurant.example</a>
-                    </div>
-                </div>
-                
+
                 <div class="contact-item">
                     <div class="contact-icon">
                         <i class="fab fa-facebook-f"></i>
                     </div>
                     <div class="contact-details">
                         <h3 data-ar="صفحتنا على فيسبوك" data-fr="Notre Page Facebook">صفحتنا على فيسبوك</h3>
-                        <a href="https://web.facebook.com/profile.php?id=61571385966583&locale=ar_AR" target="_blank">Pizza Del Bey</a>
+                        <a href="https://web.facebook.com/profile.php?id=61571385966583&locale=ar_AR" target="_blank" rel="noopener noreferrer">Pizza Del Bey</a>
                     </div>
                 </div>
             </div>
-            
+
             <div class="contact-info">
-                <h3 style="margin-bottom: 15px; font-size: 1.5rem;" data-ar="ساعات العمل" data-fr="Heures d'Ouverture">ساعات العمل</h3>
-                <p data-ar="السبت - الخميس: 10:00 صباحاً - 11:00 مساءً" 
-                   data-fr="Samedi - Jeudi: 10:00 - 23:00">
+                <h3 class="hours-title" data-ar="ساعات العمل" data-fr="Heures d'Ouverture">ساعات العمل</h3>
+                <p data-ar="السبت - الخميس: 10:00 صباحاً - 11:00 مساءً"
+                   data-fr="Samedi - Jeudi : 10h00 - 23h00">
                     السبت - الخميس: 10:00 صباحاً - 11:00 مساءً
                 </p>
-                <p data-ar="الجمعة: 2:00 ظهراً - 11:00 مساءً" 
-                   data-fr="Vendredi: 14:00 - 23:00">
+                <p data-ar="الجمعة: 2:00 ظهراً - 11:00 مساءً"
+                   data-fr="Vendredi : 14h00 - 23h00">
                     الجمعة: 2:00 ظهراً - 11:00 مساءً
                 </p>
-                <p style="margin-top: 20px; color: var(--secondary-color); font-weight: bold;" 
-                   data-ar="نحن ننتظر زيارتكم!" 
-                   data-fr="Nous attendons votre visite!">
+                <p class="hours-note"
+                   data-ar="نحن ننتظر زيارتكم!"
+                   data-fr="Nous attendons votre visite !">
                     نحن ننتظر زيارتكم!
                 </p>
             </div>
@@ -1127,9 +1081,9 @@
     <!-- تذييل الصفحة -->
     <footer>
         <div class="container">
-            <p data-ar="© 2026 مطعمنا. جميع الحقوق محفوظة." 
-               data-fr="© 2026 Notre Restaurant. Tous droits réservés.">
-                © 2026 مطعمنا. جميع الحقوق محفوظة.
+            <p data-ar="© 2026 Pizza Del Bey. جميع الحقوق محفوظة."
+               data-fr="© 2026 Pizza Del Bey. Tous droits réservés.">
+                © 2026 Pizza Del Bey. جميع الحقوق محفوظة.
             </p>
         </div>
     </footer>

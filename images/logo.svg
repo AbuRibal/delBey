@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="crustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9800"/>
+      <stop offset="100%" stop-color="#e65100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#bgGrad)" stroke="#ff9800" stroke-width="4"/>
+  <!-- Crown / Bey motif -->
+  <path d="M40 34 L46 22 L60 30 L74 22 L80 34 Z" fill="#ffc947"/>
+  <!-- Pizza slice -->
+  <path d="M60 94 L32 42 Q60 34 88 42 Z" fill="#c62828" stroke="#ffc947" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M30 43 Q60 32 90 43" fill="none" stroke="url(#crustGrad)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Pepperoni / Cheese dots -->
+  <circle cx="53" cy="54" r="5" fill="#ffc947"/>
+  <circle cx="67" cy="57" r="4.5" fill="#ffc947"/>
+  <circle cx="60" cy="72" r="5" fill="#ffc947"/>
+</svg>
