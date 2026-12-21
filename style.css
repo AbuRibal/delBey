@@ -349,8 +349,44 @@ main {
     transition: transform 0.35s ease, opacity 0.2s ease;
 }
 
-.dish-card:hover .dish-img {
-    transform: scale(1.06);
+.dish-img-container[data-active-size="mini"] .dish-img {
+    transform: scale(0.92);
+    border-radius: 10px;
+}
+
+.dish-img-container[data-active-size="normal"] .dish-img {
+    transform: scale(1);
+}
+
+.dish-img-container[data-active-size="semi"] .dish-img {
+    transform: scale(1.07);
+}
+
+.dish-img-container[data-active-size="mega"] .dish-img {
+    transform: scale(1.15);
+}
+
+.dish-card:hover .dish-img-container:not([data-active-size]) .dish-img,
+.dish-card:hover .dish-img-container[data-active-size="normal"] .dish-img {
+    transform: scale(1.05);
+}
+
+.dish-size-badge {
+    position: absolute;
+    top: 12px;
+    inset-inline-start: 12px;
+    background: rgba(198, 40, 40, 0.92);
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(4px);
+    z-index: 2;
+    pointer-events: none;
+    transition: var(--transition);
 }
 
 .dish-info {

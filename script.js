@@ -4,6 +4,41 @@ document.addEventListener('DOMContentLoaded', () => {
         theme: 'delbey_theme'
     };
 
+    // صور مخصصة لكل طبق حسب الحجم (يمكن استبدال أي مسار بصورة مخصصة للحجم)
+    const dishSizeImages = {
+        1: { mini: 'images/pizza-margherita.jpg', normal: 'images/pizza-margherita.jpg', semi: 'images/pizza-4cheese.jpg', mega: 'images/pizza-meat.jpg' },
+        2: { mini: 'images/burger.jpg', normal: 'images/burger.jpg', semi: 'images/burger.jpg', mega: 'images/burger.jpg' },
+        3: { mini: 'images/pasta.jpg', normal: 'images/pasta.jpg', semi: 'images/pasta.jpg', mega: 'images/pasta.jpg' },
+        4: { mini: 'images/pizza-margherita.jpg', normal: 'images/pizza-margherita.jpg', semi: 'images/pizza-4cheese.jpg', mega: 'images/pizza-meat.jpg' },
+        5: { mini: 'images/pizza-tuna.jpg', normal: 'images/pizza-tuna.jpg', semi: 'images/pizza-tuna.jpg', mega: 'images/pizza-meat.jpg' },
+        6: { mini: 'images/pizza-chicken.jpg', normal: 'images/pizza-chicken.jpg', semi: 'images/pizza-4cheese.jpg', mega: 'images/pizza-meat.jpg' },
+        7: { mini: 'images/pizza-chicken.jpg', normal: 'images/pizza-chicken.jpg', semi: 'images/pizza-chicken.jpg', mega: 'images/pizza-meat.jpg' },
+        8: { mini: 'images/pizza-meat.jpg', normal: 'images/pizza-meat.jpg', semi: 'images/pizza-meat.jpg', mega: 'images/pizza-meat.jpg' },
+        9: { mini: 'images/pizza-meat.jpg', normal: 'images/pizza-meat.jpg', semi: 'images/pizza-meat.jpg', mega: 'images/pizza-meat.jpg' },
+        10: { normal: 'images/pizza-chicken.jpg', semi: 'images/pizza-4cheese.jpg', mega: 'images/pizza-meat.jpg' },
+        11: { normal: 'images/pizza-meat.jpg', semi: 'images/pizza-meat.jpg', mega: 'images/pizza-4cheese.jpg' },
+        12: { normal: 'images/pizza-4cheese.jpg', semi: 'images/pizza-4cheese.jpg', mega: 'images/pizza-4cheese.jpg' },
+        13: { normal: 'images/pizza-margherita.jpg', semi: 'images/pizza-tuna.jpg', mega: 'images/pizza-meat.jpg' },
+        14: { normal: 'images/pizza-tuna.jpg', semi: 'images/pizza-chicken.jpg', mega: 'images/pizza-meat.jpg' },
+        15: { normal: 'images/pizza-4cheese.jpg', semi: 'images/pizza-chicken.jpg', mega: 'images/pizza-meat.jpg' },
+        16: { normal: 'images/supplements.jpg', semi: 'images/cheese.jpg', mega: 'images/pizza-4cheese.jpg' },
+        17: { normal: 'images/supplements.jpg', semi: 'images/cheese.jpg', mega: 'images/pizza-4cheese.jpg' },
+        18: { normal: 'images/supplements.jpg', semi: 'images/cheese.jpg', mega: 'images/pizza-4cheese.jpg' },
+        19: { normal: 'images/supplements.jpg', semi: 'images/supplements.jpg', mega: 'images/supplements.jpg' },
+        20: { normal: 'images/supplements.jpg', semi: 'images/supplements.jpg', mega: 'images/supplements.jpg' },
+        31: { normal: 'images/tacos.jpg', semi: 'images/tacos.jpg', mega: 'images/tacos.jpg' },
+        32: { normal: 'images/tacos.jpg', semi: 'images/tacos.jpg', mega: 'images/tacos.jpg' },
+        33: { normal: 'images/tacos.jpg', semi: 'images/tacos.jpg', mega: 'images/tacos.jpg' },
+        34: { normal: 'images/tacos.jpg', semi: 'images/tacos.jpg', mega: 'images/tacos.jpg' },
+        35: { normal: 'images/tacos.jpg', semi: 'images/tacos.jpg', mega: 'images/tacos.jpg' },
+        36: { normal: 'images/tacos.jpg', semi: 'images/tacos.jpg', mega: 'images/tacos.jpg' },
+        37: { normal: 'images/plat.jpg', semi: 'images/plat.jpg' },
+        38: { normal: 'images/plat.jpg', semi: 'images/plat.jpg' },
+        39: { normal: 'images/plat.jpg', semi: 'images/plat.jpg' },
+        41: { normal: 'images/plat.jpg', semi: 'images/plat.jpg' },
+        42: { normal: 'images/plat.jpg', semi: 'images/plat.jpg' }
+    };
+
     let currentLanguage = localStorage.getItem(STORAGE_KEYS.lang) || 'ar';
     let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
     let currentActiveSection = 'all';
@@ -15,10 +50,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeBtn = document.getElementById('themeBtn');
 
     function init() {
+        initializeDishImagesAndBadges();
         setupEventListeners();
         updateLanguage(currentLanguage);
         updateTheme(currentTheme);
         showSection(currentActiveSection);
+    }
+
+    function initializeDishImagesAndBadges() {
+        document.querySelectorAll('.dish-card').forEach((card) => {
+            const activeSizeBtn = card.querySelector('.size-btn.active');
+            const imgContainer = card.querySelector('.dish-img-container');
+            if (!activeSizeBtn || !imgContainer) return;
+
+            const size = activeSizeBtn.getAttribute('data-size');
+            imgContainer.setAttribute('data-active-size', size);
+
+            let badge = imgContainer.querySelector('.dish-size-badge');
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'dish-size-badge';
+                imgContainer.appendChild(badge);
+            }
+            syncBadgeWithButton(badge, activeSizeBtn);
+        });
+    }
+
+    function syncBadgeWithButton(badge, sizeBtn) {
+        if (!badge || !sizeBtn) return;
+        const sizeName = sizeBtn.querySelector('.size-name');
+        if (!sizeName) return;
+
+        const arLabel = sizeName.getAttribute('data-ar') || sizeName.textContent;
+        const frLabel = sizeName.getAttribute('data-fr') || sizeName.textContent;
+        badge.setAttribute('data-ar', arLabel);
+        badge.setAttribute('data-fr', frLabel);
+        badge.textContent = currentLanguage === 'ar' ? arLabel : frLabel;
     }
 
     function setupEventListeners() {
@@ -39,12 +106,15 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.size-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const card = btn.closest('.dish-card');
+                const dishId = card.getAttribute('data-dish-id');
+                const size = btn.getAttribute('data-size');
                 const newPrice = btn.getAttribute('data-price');
 
                 card.querySelectorAll('.size-btn').forEach((b) => b.classList.remove('active'));
                 btn.classList.add('active');
 
                 updatePrice(card, newPrice);
+                updateDishImageBySize(card, dishId, size, btn);
             });
         });
 
@@ -63,6 +133,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 showSection(currentActiveSection);
                 searchInput.focus();
             });
+        }
+    }
+
+    function updateDishImageBySize(card, dishId, size, sizeBtn) {
+        const imgContainer = card.querySelector('.dish-img-container');
+        const img = card.querySelector('.dish-img');
+        if (!imgContainer || !img) return;
+
+        imgContainer.setAttribute('data-active-size', size);
+
+        const badge = imgContainer.querySelector('.dish-size-badge');
+        syncBadgeWithButton(badge, sizeBtn);
+
+        const sizeImage = dishSizeImages[dishId]?.[size];
+        if (sizeImage && !img.getAttribute('src')?.endsWith(sizeImage)) {
+            img.style.opacity = '0.45';
+            setTimeout(() => {
+                img.src = sizeImage;
+                img.style.opacity = '1';
+            }, 150);
         }
     }
 
