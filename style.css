@@ -70,12 +70,12 @@ html[dir="ltr"] body {
 
 /* أزرار التحكم */
 .controls {
-    position: fixed;
-    top: 20px;
+    position: absolute;
+    top: 16px;
     inset-inline-end: 20px;
-    z-index: 1000;
+    z-index: 10;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 10px;
 }
 
@@ -540,21 +540,21 @@ footer {
 /* التجاوب مع الشاشات الصغيرة */
 @media (max-width: 768px) {
     header {
-        min-height: 260px;
-        padding: 30px 0;
+        min-height: 250px;
+        padding: 52px 0 28px;
     }
 
     .header-logo {
-        width: 72px;
-        height: 72px;
+        width: 68px;
+        height: 68px;
     }
 
     .header-content h1 {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
 
     .header-content p {
-        font-size: 1rem;
+        font-size: 0.95rem;
     }
 
     .nav-container {
@@ -570,12 +570,42 @@ footer {
     }
 
     .dishes-grid {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+        gap: 14px;
+    }
+
+    .dish-img-container {
+        height: 145px;
+    }
+
+    .dish-info {
+        padding: 14px;
+    }
+
+    .dish-name {
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+    }
+
+    .size-options {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .size-btn {
+        padding: 4px 10px;
+        font-size: 0.78rem;
+    }
+
+    .price-value {
+        font-size: 1.35rem;
+    }
+
+    .price-currency {
+        font-size: 0.9rem;
     }
 
     .controls {
-        flex-direction: row;
         top: 12px;
         inset-inline-end: 12px;
     }
@@ -588,19 +618,62 @@ footer {
 }
 
 @media (max-width: 480px) {
+    .container {
+        padding: 0 12px;
+    }
+
     .header-content h1 {
-        font-size: 1.85rem;
+        font-size: 1.75rem;
     }
 
     .section-title h2 {
-        font-size: 1.8rem;
+        font-size: 1.65rem;
     }
 
     .dishes-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .dish-img-container {
+        height: 125px;
     }
 
     .dish-info {
-        padding: 16px;
+        padding: 10px;
+    }
+
+    .dish-name {
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+    }
+
+    .dish-size-badge {
+        top: 8px;
+        inset-inline-start: 8px;
+        padding: 2px 8px;
+        font-size: 0.7rem;
+    }
+
+    .size-options {
+        gap: 4px;
+        margin-bottom: 10px;
+    }
+
+    .size-btn {
+        padding: 3px 8px;
+        font-size: 0.72rem;
+    }
+
+    .dish-price {
+        padding-top: 10px;
+    }
+
+    .price-value {
+        font-size: 1.2rem;
+    }
+
+    .price-currency {
+        font-size: 0.82rem;
     }
 }
